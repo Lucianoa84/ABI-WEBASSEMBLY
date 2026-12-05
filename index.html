@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WebAssembly ABI</title>
+</head>
+<body>
+
+<h1>Ejemplo ABI WebAssembly</h1>
+
+<script src="suma.js"></script>
+
+<script>
+
+Module.onRuntimeInitialized = () => {
+
+    const sumar = Module.cwrap(
+        'sumar',
+        'number',
+        ['number', 'number']
+    );
+
+    let resultado = sumar(5, 3);
+
+    console.log("Resultado:", resultado);
+
+};
+
+</script>
+
+</body>
+</html>
